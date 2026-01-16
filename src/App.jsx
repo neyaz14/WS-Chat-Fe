@@ -8,6 +8,9 @@ function App() {
   const messagesEndRef = useRef(null);
   const inputRef = useRef(null);
 
+  const url = import.meta.env.VITE_BackendUrl;
+  // console.log(url);
+
   const MAX_MESSAGE_LENGTH = 300; // characters
   const RATE_LIMIT_MS = 1000; // 1 message per second
 
@@ -103,7 +106,7 @@ function App() {
   };
 
   useEffect(() => {
-    const ws = new WebSocket("ws://localhost:8081");
+    const ws = new WebSocket(url);
 
     ws.onopen = () => {
       console.log("WebSocket Connected");
